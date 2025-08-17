@@ -310,8 +310,8 @@ func main() {
 	
 	// Home page with information
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		pmc.mu.RLock()
-		defer pmc.mu.RUnlock()
+		collector.mu.RLock()
+		defer collector.mu.RUnlock()
 		
 		html := `
 <html>
